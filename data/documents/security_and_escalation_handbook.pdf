@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 1069 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(CloudNova Security Incident & Escalation Handbook \(PDF\)) Tj
+T*
+(Document ID: SEC-HBK-2026-05 | Classification: Customer Support Reference) Tj
+T*
+() Tj
+T*
+(1. Compromised Accounts and Suspected Unauthorized Access) Tj
+T*
+(If a customer reports suspicious sign-ins, unexpected API key usage, or phishing:) Tj
+T*
+(- Immediately escalate the ticket to the Security Incident Response \(IR\) team.) Tj
+T*
+(- Instruct the customer not to delete logs or browser evidence.) Tj
+T*
+(- Do not confirm or deny a broader breach without Security Lead approval.) Tj
+T*
+(- Advise rotating all API keys and revoking active sessions from Security Console.) Tj
+T*
+() Tj
+T*
+(2. Leaked API Keys and Webhook Secrets) Tj
+T*
+(API keys committed to public repositories or shared in screenshots must be) Tj
+T*
+(revoked immediately under Settings > Developer > API Keys. CloudNova supports) Tj
+T*
+(zero-downtime dual-key rotation: generate a replacement key, update clients,) Tj
+T*
+(verify traffic moves to the new key, then revoke the exposed credential.) Tj
+T*
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 820 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(3. GDPR Deletion Requests and Legal Inquiries) Tj
+T*
+(All formal GDPR Right-to-Erasure requests, subpoenas, regulatory notices, and) Tj
+T*
+(threats of legal action MUST be escalated to Privacy/Compliance and Legal) Tj
+T*
+(Counsel immediately. Tier 1 agents and AI assistants must never promise) Tj
+T*
+(specific deletion deadlines or legal interpretations independently.) Tj
+T*
+() Tj
+T*
+(4. Enterprise Support Escalation Matrix) Tj
+T*
+(- Severity 1 \(Production Outage / Security Incident\): 15-minute IR acknowledgment.) Tj
+T*
+(- Severity 2 \(SSO Outage / Major Regression\): 1-hour Lead Engineer response.) Tj
+T*
+(- Severity 3 \(API 429 / Webhook Delays / Billing Audit\): 4-hour response target.) Tj
+T*
+(- Severity 4 \(General Questions / Feature Inquiries\): Next business day.) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000001494 00000 n 
+0000002365 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2435
+%%EOF

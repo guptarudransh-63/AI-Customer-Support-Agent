@@ -1,0 +1,31 @@
+API RATE LIMITS, WEBHOOKS, AND INTEGRATION TROUBLESHOOTING
+Document ID: TECH-API-2026-03
+Owner: Technical Engineering
+
+1. REST API Rate Limits (HTTP 429)
+Rate limits are enforced per API key over a sliding 60-second window:
+- Starter Plan: 60 requests per minute
+- Growth Plan: 300 requests per minute
+- Enterprise Plan: 1,200 requests per minute (burst up to 2,000 rpm)
+
+Every API response includes headers:
+- X-RateLimit-Limit
+- X-RateLimit-Remaining
+- Retry-After (included on HTTP 429 responses)
+
+Recommended remediation for HTTP 429 errors:
+Implement exponential backoff with jitter starting at 1 second and honoring the Retry-After header. Cache read-heavy responses such as organization metadata for at least 5 minutes. Avoid polling endpoints when webhooks are available.
+
+2. Webhook Delivery and Signature Verification
+CloudNova delivers outbound webhook payloads as HTTP POST requests with a 10-second timeout.
+Every delivery includes the header `X-CloudNova-Signature-256` computed using HMAC-SHA256 over the raw request body using your webhook signing secret.
+Always validate the signature against the raw unparsed payload bytes before JSON deserialization.
+
+Webhook Retry Schedule:
+Failed deliveries (non-2xx responses or timeouts) are retried automatically up to 6 times using exponential backoff: 1m, 5m, 15m, 1h, 6h, and 24h. After 6 consecutive failures, the endpoint is paused and alerts are sent to Organization Admins.
+
+3. CSV Export and Large Report Timeouts
+Reports exceeding 50,000 rows switch automatically to asynchronous background export jobs. Use `POST /api/v2/exports` and poll the returned `job_id` or subscribe to the `export.completed` webhook event. Download links remain valid for 24 hours.
+
+4. TLS and IP Allowlisting
+All API traffic requires TLS 1.2 or higher. Webhook destinations must use valid publicly trusted HTTPS certificates (self-signed certificates are rejected in production). Static outbound webhook egress IPs are published on the CloudNova Status & Trust page.
